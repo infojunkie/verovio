@@ -135,7 +135,7 @@ export interface VerovioOptions {
      **********************/
 
     /**
-     * Select input format from: "abc", "cmme.xml", "darms", "esac", "gabc", "humdrum", "mei", "pae", "volpiano", "xml" (musicxml), "musicxml-hum" (musicxml via humdrum) or "mei-pb-serialized"
+     * Select input format from: "abc", "cmme.xml", "darms", "esac", "gabc", "humdrum", "mei", "pae", "volpiano", "xml" (deprecated), "musicxml", "musicxml-hum" (musicxml via humdrum) or "mei-pb-serialized"
      *
      * default: "mei"
      */
@@ -439,7 +439,7 @@ export interface VerovioOptions {
      *
      * default: "auto"
      */
-    pedalStyle?: "auto" | "line" | "pedstar" | "altpedstar";
+    pedalStyle?: "auto" | "line" | "pedline" | "pedstar" | "altpedstar";
 
     /**
      * Preserves the analytical markup in MEI
