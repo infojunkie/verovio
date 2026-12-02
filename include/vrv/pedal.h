@@ -16,6 +16,8 @@
 
 namespace vrv {
 
+enum class PedalLineJoint : int8_t { None = 0, Bounce };
+
 //----------------------------------------------------------------------------
 // Pedal
 //----------------------------------------------------------------------------
@@ -27,6 +29,8 @@ class Pedal : public ControlElement,
               public TimeSpanningInterface,
               public AttExtSymAuth,
               public AttExtSymNames,
+              public AttLineRend,
+              public AttLineRendBase,
               public AttPedalLog,
               public AttPedalVis,
               public AttPlacementRelStaff,
@@ -61,11 +65,13 @@ public:
     ////@}
 
     /**
-     * @name Setter and getter of the bounce flag
+     * @name Setters and getters of the pedal line segment joints
      */
     ///@{
-    bool EndsWithBounce() const { return m_endsWithBounce; }
-    void EndsWithBounce(bool endsWithBounce) { m_endsWithBounce = endsWithBounce; }
+    PedalLineJoint GetEndJoint() const { return m_endJoint; }
+    void SetEndJoint(PedalLineJoint endJoint) { m_endJoint = endJoint; }
+    PedalLineJoint GetStartJoint() const { return m_startJoint; }
+    void SetStartJoint(PedalLineJoint startJoint) { m_startJoint = startJoint; }
     ///@}
 
     /**
@@ -80,6 +86,11 @@ public:
      * Get the SMuFL glyph for the pedal based on function or glyph.num
      */
     char32_t GetPedalGlyph() const;
+
+    /**
+     * Calculate the pedal line width based on @lwidth or the pedalLineThickness option
+     */
+    int GetLineWidth(const Doc *doc, int unit) const;
 
     //----------//
     // Functors //
@@ -97,9 +108,10 @@ public:
 
 private:
     /**
-     * Flag indicating if following pedal mark is a bounce
+     * Joint types at the start and end of a continuous pedal line segment
      */
-    bool m_endsWithBounce;
+    PedalLineJoint m_endJoint;
+    PedalLineJoint m_startJoint;
     /**
      * Resolved pedal style used for drawing
      */
