@@ -10,7 +10,7 @@
 //----------------------------------------------------------------------------
 
 #include "doc.h"
-#include "iomusxml.h"
+#include "iomusxmlinput.h"
 #include "note.h"
 
 //----------------------------------------------------------------------------
@@ -158,10 +158,12 @@ std::string CustomTuning::GetGlyphName(char32_t glyphCode, Doc *doc)
  */
 char32_t CustomTuning::GetAccidGlyph(const std::string &accid, bool useMusicXmlAccidentals)
 {
+#ifndef NO_MUSICXML_SUPPORT
     if (useMusicXmlAccidentals) {
         data_ACCIDENTAL_WRITTEN accidental = MusicXmlInput::ConvertAccidentalToAccid(accid);
         return Accid::GetAccidGlyph(accidental);
     }
+#endif // NO_MUSICXML_SUPPORT
 
     InstAccidental accidental;
     return Accid::GetAccidGlyph(accidental.StrToAccidentalWritten(accid));
